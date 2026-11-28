@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int arithmeticTriplets(vector<int>& nums, int diff) {
+        vector<int> mp(301, 0);
+        int ans = 0;
+        for (int i = 0; i < nums.size(); i++) {
+            mp[nums[i]]++;
+            if (nums[i] >= 2 * diff && mp[nums[i] - diff] &&
+                mp[nums[i] - 2 * diff]) {
+                ans++;
+            }
+        }
+        return ans;
+    }
+};
