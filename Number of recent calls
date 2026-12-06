@@ -1,0 +1,17 @@
+class RecentCounter {
+private:
+    std::queue<int> records;
+
+public:
+    RecentCounter() {
+        
+    }
+    
+    int ping(int t) {
+        records.push(t);
+        while (records.front() < t - 3000) {
+            records.pop();
+        }
+        return records.size();
+    }
+};
