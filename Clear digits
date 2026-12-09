@@ -1,0 +1,18 @@
+class Solution {
+public:
+    string clearDigits(string s) {
+        stack<char> st;
+        string sb = "";
+        st.push(s[0]);
+        for (int i = 1; i < s.length(); i++) {
+            if (s[i] - '0' >= 0 && s[i] - '0' <= 9) st.pop();
+            else st.push(s[i]);
+        }
+        while (st.size() > 0) {
+            sb += st.top();
+            st.pop();
+        }
+        reverse(sb.begin(), sb.end());
+        return sb;
+    }
+};
