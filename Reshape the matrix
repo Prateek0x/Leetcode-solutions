@@ -1,0 +1,24 @@
+#include <vector>
+
+class Solution {
+public:
+    std::vector<std::vector<int>> matrixReshape(std::vector<std::vector<int>>& mat, int r, int c) {
+        std::vector<std::vector<int>> s(r, std::vector<int>(c, 0));
+        int x = 0, y = 0;
+
+        if (mat.size() * mat[0].size() == r * c) {
+            for (int i = 0; i < mat.size(); ++i) {
+                for (int j = 0; j < mat[0].size(); ++j) {
+                    if (y == c) {
+                        x++;
+                        y = 0;
+                    }
+                    s[x][y] = mat[i][j];
+                    y++;
+                }
+            }
+            return s;
+        }
+        return mat;
+    }
+};
