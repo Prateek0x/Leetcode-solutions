@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int area(int a, int b, vector<int>& height){
+
+        return (b-a)*min(height[a],height[b]);     
+    }
+    int maxArea(vector<int>& height) {
+        int max_area = 0;
+        int i = 0;
+        int j = height.size()-1;
+        while(i<j && i<height.size() && j<height.size()){
+            int current_area = area(i,j,height);
+            if(current_area > max_area) max_area = current_area;
+            if(height[i]>height[j]){
+                j--;
+            }
+            else{
+                i++;
+            }
+        }
+        return max_area;
+
+        
+    }
+};
