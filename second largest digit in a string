@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int secondHighest(string s) {
+        int lar = -1;
+        int sec = -1;
+        for (int i = 0; i < s.size(); i++) {
+            if (s[i] >= 48 && s[i] <= 57) {
+                int val = s[i] - 48;
+                if(val >lar){
+                    int temp=lar ;
+                    lar=val;
+                    sec=temp;
+                }
+                else if(val > sec && val <lar){
+                    sec=val;
+                }
+            }
+        }
+        return sec;
+    }
+};
